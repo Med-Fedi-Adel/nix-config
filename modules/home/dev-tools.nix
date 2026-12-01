@@ -34,6 +34,9 @@
 
     awscli2
     obs-studio
+    kdePackages.isoimagewriter
+    codecrafters-cli
+    claude-code
 
     # browsers
     google-chrome
