@@ -8,6 +8,7 @@
     rofi
     openssl
     code-cursor
+    ollama
 
     # nix / rust toolchain
     nil
