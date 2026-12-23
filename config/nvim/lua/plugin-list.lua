@@ -20,5 +20,6 @@ return {
     "windwp/nvim-autopairs",
     "mfussenegger/nvim-dap",
     "nvim-neotest/nvim-nio",
-    "rcarriga/nvim-dap-ui"
+    "rcarriga/nvim-dap-ui",
+    "sphamba/smear-cursor.nvim"
 }

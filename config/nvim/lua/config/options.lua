@@ -53,3 +53,6 @@ set.incsearch = true
 
 -- faster cursor hold
 set.updatetime = 50
+
+-- reload files changed outside nvim (driven by config/autocmds.lua)
+set.autoread = true
