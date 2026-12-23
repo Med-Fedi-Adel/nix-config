@@ -71,7 +71,9 @@ rustup default stable
 rustup component add rust-analyzer rustfmt
 ```
 
-Open Neovim once so plugins are cloned automatically (`config/nvim/lua/manage.lua`).
+Neovim plugins, treesitter grammars and treesitter queries are installed
+declaratively by `modules/home/neovim.nix` and pinned through `flake.lock`, so
+there is nothing to clone on first launch.
 
 ---
 

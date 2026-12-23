@@ -1,6 +1,4 @@
-{ settings, ... }:
-
-{
+{settings, ...}: {
   imports = [
     ../modules/home/shell.nix
     ../modules/home/dev-tools.nix
