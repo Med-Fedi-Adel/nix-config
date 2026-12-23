@@ -95,6 +95,22 @@ sudo env DOTFILES_SETTINGS="$PWD/settings.nix" \
 
 Replace `YOUR_HOSTNAME` with the value from `settings.nix` (e.g. `nixos-btw`).
 
+To pull newer package versions (this is also what updates Neovim plugins and
+treesitter grammars, since they come from nixpkgs):
+
+```bash
+./update.sh                 # update every input, show what moved, then switch
+./update.sh nixpkgs         # update a single input
+./update.sh --lock-only     # refresh flake.lock without rebuilding
+```
+
+Commit `flake.lock` afterwards so the versions you tested are the ones recorded.
+
+> Nix builds from git-tracked content only. A **new** file under `config/` must
+> be `git add`-ed before it exists as far as the build is concerned — editing an
+> already-tracked file needs nothing. `./update.sh` warns about this; a plain
+> `./rebuild.sh` does not.
+
 ---
 
 ## Troubleshooting
