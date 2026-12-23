@@ -26,11 +26,21 @@
       inherit settings;
     };
 
+    # A fresh clone has no hosts/<hostname>/ yet; ./setup.sh creates it.
+    # Without this the failure is an opaque "file not found" on the import.
+    hostDir = hostname:
+      if builtins.pathExists (./hosts + "/${hostname}")
+      then ./hosts + "/${hostname}"
+      else throw ''
+        No hardware config for host "${hostname}".
+        Run ./setup.sh to generate hosts/${hostname}/hardware-configuration.nix.
+      '';
+
     mkHost = hostname: nixpkgs.lib.nixosSystem {
       inherit system specialArgs;
       modules = [
         ./hosts/default.nix
-        ./hosts/${hostname}/hardware-configuration.nix
+        (hostDir hostname + "/hardware-configuration.nix")
         home-manager.nixosModules.home-manager
         {
           home-manager = {

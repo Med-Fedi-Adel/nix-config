@@ -5,6 +5,7 @@
     ../modules/home/shell.nix
     ../modules/home/dev-tools.nix
     ../modules/home/dotfiles.nix
+    ../modules/home/neovim.nix
   ];
 
   home.username = settings.username;

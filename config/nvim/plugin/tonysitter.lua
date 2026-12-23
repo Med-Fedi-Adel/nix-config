@@ -13,6 +13,10 @@ end
 vim.treesitter.query.add_directive("downcase!", case_directive(string.lower), { force = true })
 vim.treesitter.query.add_directive("upcase!", case_directive(string.upper), { force = true })
 
+-- .jsx files get filetype javascriptreact, which doesn't match any parser name.
+-- Point it at the javascript parser so queries/jsx/ actually applies.
+vim.treesitter.language.register("javascript", { "javascriptreact" })
+
 vim.api.nvim_create_autocmd("FileType", {
     callback = function(args)
         pcall(vim.treesitter.start, args.buf)
